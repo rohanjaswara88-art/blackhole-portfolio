@@ -6,6 +6,10 @@ One continuous journey around a real-time, ray-traced black hole. Every chapter 
 **Live:** https://rohanjaswara88-art.github.io/blackhole-portfolio/
 **Author:** [Rohan Jaswara](https://github.com/rohanjaswara88-art)
 
+![The site: hero view](public/og.png)
+
+_The gas disk the shader samples, rendered in Blender:_
+
 ![Blender render of the accretion disk used by the site](blender/preview.png)
 
 ---
