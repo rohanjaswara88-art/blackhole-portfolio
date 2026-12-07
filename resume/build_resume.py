@@ -1,7 +1,7 @@
 """Builds the one-page resume PDF served by the site (public/Rohan_Jaswara_Resume.pdf).
 
 Facts come from the owner's previous resume and public GitHub repositories
-(keyblaze, sahayak-ai-assistant, luxe-tech, nelle-AI, portfolio, dynamic-showcase, blackhole-portfolio).
+(keyblaze, sahayak-ai-assistant, luxe-tech, nelle-AI, portfolio, dynamic-showcase, blackhole-portfolio, waste-time).
 Run:  python resume/build_resume.py
 """
 import os
@@ -11,7 +11,7 @@ from reportlab.lib.units import mm
 from reportlab.lib import colors
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable, KeepTogether
 
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public", "Rohan_Jaswara_Resume.pdf")
+OUT = os.environ.get("RESUME_OUT") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public", "Rohan_Jaswara_Resume.pdf")
 
 INK = colors.HexColor("#1a1a24")
 DIM = colors.HexColor("#5a5a6e")
@@ -58,7 +58,7 @@ story = [
     Paragraph(
         "First-year BCA (AI &amp; ML) student who builds full-stack web apps, interactive 3D sites and AI tools, tests them and ships them to "
         "real users. Built <b>Keyblaze</b>, a typing-test platform with accounts, leaderboards and live multiplayer races (Node, Postgres, "
-        "Socket.IO, Docker, CI), plus a Hindi voice assistant for government tasks, a 3D storefront, a Python voice assistant and a ray-traced black-hole portfolio. "
+        "Socket.IO, Docker, CI), plus a Hindi voice assistant for government tasks, a 3D storefront, a Python voice assistant, a ray-traced black-hole portfolio and an immersive 3D museum site. "
         "Looking for a software developer or web development internship anywhere in India (remote, hybrid or on-site) to learn on real "
         "projects and contribute from day one.",
         S["p"],
@@ -73,9 +73,9 @@ story = [
     ),
 
     Paragraph("SKILLS", S["h"]),
-    Paragraph("<b>Languages:</b> JavaScript, Python, SQL, HTML, CSS", S["p"]),
+    Paragraph("<b>Languages:</b> JavaScript, TypeScript, Python, SQL, HTML, CSS", S["p"]),
     Paragraph("<b>Backend:</b> Node.js, Express, PostgreSQL, Socket.IO, REST APIs", S["p"]),
-    Paragraph("<b>Frontend &amp; 3D:</b> React, Three.js, GSAP, Vite, WebGL / GLSL shaders, Blender", S["p"]),
+    Paragraph("<b>Frontend &amp; 3D:</b> React, Three.js / React Three Fiber, GSAP, Vite, WebGL / GLSL shaders, Blender", S["p"]),
     Paragraph("<b>Tooling:</b> Git, GitHub, GitHub Actions, Docker, Render, Neon, pytest", S["p"]),
     Paragraph("<b>Strengths:</b> interactive UI, animation, responsive layouts, testing, shipping to production", S["p"]),
 
@@ -90,6 +90,15 @@ story = [
         ],
     ),
     project(
+        "Waste Time: immersive 3D museum website", "rohanjaswara88-art.github.io/waste-time",
+        "React, TypeScript, Three.js / R3F, GSAP, Lenis, WebGL2 / GLSL &nbsp;·&nbsp; code: github.com/rohanjaswara88-art/waste-time",
+        [
+            "Scroll-driven site with a halftone-print landing: a cursor swipe wipes the print to reveal the real 3D watch, which heals back over 10 seconds.",
+            "Four lazy-loaded 3D rooms from CC0 scans in one shared WebGL canvas that sleeps off screen, plus a cellular-automaton sand table and a page-long SVG pen line drawn by scroll.",
+            "Tuned for phones (three quality tiers, about 160 KB gzipped main bundle) and deployed with GitHub Actions; designed and directed by me, built with Claude Code.",
+        ],
+    ),
+    project(
         "Sahayak: Hindi voice assistant for government tasks", "rohanjaswara88-art.github.io/sahayak-ai-assistant",
         "JavaScript, Web Speech API, recorded Hindi voice clips",
         [
@@ -101,8 +110,7 @@ story = [
         "LUXE TECH: interactive electronics storefront", "lux-techh.netlify.app",
         "JavaScript, Vite, Three.js &nbsp;·&nbsp; code: github.com/rohanjaswara88-art/luxe-tech",
         [
-            "Responsive storefront with a product viewer (drag-to-rotate views, zoom, finish selector) and a working cart with quantity, remove and subtotal.",
-            "Loaded a rotatable 3D product model with Three.js; every push runs a production build in GitHub Actions.",
+            "Responsive storefront with a drag-to-rotate product viewer, zoom, a finish selector and a working cart; a rotatable Three.js 3D model; production build on every push.",
         ],
     ),
     project(
@@ -116,15 +124,13 @@ story = [
         [
             "Wrote a real-time ray tracer in GLSL (gravitational lensing, Doppler beaming, bloom) with a gas disk baked in Blender; adapts its resolution to hold smooth frame rates on laptop GPUs.",
             "Built a \"genie\" effect in plain JS and CSS: each chapter pours out of the black hole like a macOS Dock window and is drawn back in on scroll, fully reversible because it is a pure function of scroll time.",
-            "Drives camera, chapters and a cover-flow project deck from one scrubbed GSAP timeline; responsive, with a reduced-motion fallback.",
-        ],
+                    ],
     ),
     project(
         "Earlier creative sites: dynamic.showcase and a zoom-through 3D portfolio", "github.com/rohanjaswara88-art",
         "React, Three.js, GSAP, WebGL, Blender, Kokoro TTS",
         [
-            "dynamic.showcase: four fantasy weapons drawn in pure SVG that pull themselves apart on scroll, each in its own shader world; zero image files.",
-            "Zoom-through portfolio: scroll over a live 3D sky with an animated 3D guide who tours the site out loud.",
+            "dynamic.showcase: four SVG weapons that pull themselves apart on scroll, each in its own shader world. Zoom-through portfolio: a live 3D sky with an animated guide who tours the site out loud.",
         ],
     ),
 
